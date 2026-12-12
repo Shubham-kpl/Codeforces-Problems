@@ -40,6 +40,7 @@ python3 organize.py --refresh   # re-download the rating list first
 | ------------------------------------- | -------------------------------------------- | -------------------------- |
 | Problems solved **during a contest**  | `contest-<contest_id>-<dd-mm-yyyy>`          | `contest-2218-08-05-2026`  |
 | **Regular** problem solving           | `problems-<dd-mm-yyyy>` (today's date)       | `problems-12-12-2026`      |
+| Problems solved **during virtual contest**  | `virtual-contest-<contest_id>-<dd-mm-yyyy>`          | `virtual-contest-2294-07-12-2026`  |
 
 ---
 
