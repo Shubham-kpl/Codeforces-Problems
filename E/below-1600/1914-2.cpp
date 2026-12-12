@@ -3,7 +3,7 @@
 * कर्मण्येवाधिकारस्ते मा फलेषु कदाचन, मा कर्मफलहेतुर्भुर्मा ते संगोऽस्त्वकर्मणि ॥ *
 
 * The code below is:
-* Coded on : 16/12/2023
+* Coded on : 06/01/2024
 * Coded by: Shubham Kandpal
 
 */
@@ -129,57 +129,38 @@ const ll mod = 1e9 + 7;
 /* DRIVER FUNCTION */
 void solve()
 {
+    ll n;
+    cin >> n;
 
-    ll n, k;
-    cin >> n >> k;
+    vi a(n), b(n);
+    f(i, 0, n - 1) cin >> a[i];
+    f(i, 0, n - 1) cin >> b[i];
 
-    vi v(n);
-    set<int> st;
-    f(i, 0, n - 1) cin >> v[i], st.insert(v[i]);
+    set<pair<int, int>> st;
 
-    if (k >= 3)
+    f(i, 0, n - 1) st.insert({a[i] + b[i], i});
+
+    ll tt = (n % 2 == 0) ? 0 : 1;
+    ll ans = 0;
+    for (auto i : st)
     {
-        cout << 0 << endl;
-        return;
-    }
-    sv(v);
-    if (k == 1)
-    {
-        ll ans = minv(v);
-        f(i, 0, n - 2)
+
+        // turn of Alice
+        if (tt)
         {
-            ans = min(ans, abs(v[i] - v[i + 1]));
-        }
-        cout << ans << endl;
-        return;
-    }
-
-    if (k == 2)
-    {
-        ll ans = minv(v);
-
-        // Step 1: Brute force on all the possible differences
-        f(i, 1, n - 1)
-        {
-            f(j, 0, i - 1)
-            {
-                ll val = v[i] - v[j];
-
-                // Step 2: check lower bound of val using set to get the minimum difference possible
-
-                ll p = lower_bound(all(v), v) - v.begin();
-
-                if (p < n)
-                    ans = min(ans, v[p] - val);
-                if (p > 0)
-                {
-                    ans = min(ans, val - v[p - 1]);
-                }
-            }
+            ans += a[i.second] - 1;
         }
 
-        cout << ans << endl;
+        // Bob's
+        else
+        {
+            ans -= b[i.second] - 1;
+        }
+
+        tt ^= 1;
     }
+
+    cout << ans << endl;
 }
 
 int main()

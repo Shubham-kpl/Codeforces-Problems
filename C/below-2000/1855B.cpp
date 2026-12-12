@@ -119,83 +119,61 @@ void solve()
     vi a(n);
     f(i, 0, n - 1) cin >> a[i];
 
-    ll pos = 0, neg = 0;
+    bool ch = false;
     f(i, 0, n - 1)
     {
         if (a[i] > 0)
         {
-            pos++;
+            ch = true;
+            break;
         }
-        else if (a[i] < 0)
-            neg++;
     }
 
-    if (pos == neg && neg == 0)
+    if (!ch)
     {
-        cout << 0 << endl;
+        // no element is positive
+        cout << n - 1 << endl;
+        fr(i, n - 2, 0) cout << i + 1 << " " << i + 2 << endl;
         return;
-    }
-
-    vp v;
-    ll mx = maxv(a), mn = abs(minv(a));
-    ll x1 = mx, x2 = mn, v1 = 0, v2 = 0;
-    while (x1 < mn)
-    {
-        x1 += x1, v1++;
-    }
-    x1 = mx, x2 = mn;
-    while (x2 < mx)
-    {
-        x2 += x2, v2++;
-    }
-
-    v1 += neg, v2 += pos;
-    if (v1 < v2 || ((v1 == v2) && mx >= mn))
-    {
-        ll idx = -1;
-        f(i, 0, n - 1)
-        {
-            if (a[i] == mx)
-            {
-                idx = i + 1;
-                break;
-            }
-        }
-        f(i, 0, n - 1)
-        {
-            if (a[i] < 0)
-                v.pb({i + 1, idx}), a[i] += a[idx - 1];
-        }
-        f(i, 1, n - 1)
-        {
-            v.pb({i + 1, i});
-        }
     }
     else
     {
+        vp v;
+        ll mx = INT_MIN;
         ll idx = -1;
         f(i, 0, n - 1)
         {
-            if (a[i] == -mn)
+            if (mx < a[i])
             {
-                idx = i + 1;
-                break;
+                mx = a[i], idx = i + 1;
             }
         }
-        f(i, 0, n - 1)
-        {
-            if (a[i] > 0)
-                v.pb({i + 1, idx}), a[i] += a[idx - 1];
-        }
-        fr(i, n - 2, 0)
-        {
-            v.pb({i + 1, i + 2});
-        }
-    }
 
-    cout << v.size() << endl;
-    for (auto i : v)
-        cout << i.first << " " << i.second << endl;
+        while (a[idx - 1] < 20)
+        {
+            a[idx - 1] += a[idx - 1];
+            v.pb({idx, idx});
+        }
+
+        while (a[0] < 20)
+        {
+            a[0] += a[idx - 1];
+            v.pb({1, idx});
+        }
+
+        f(i, 1, n - 1)
+        {
+            v.pb({i + 1, i});
+            if (a[i] < 0)
+            {
+                v.pb({i + 1, i});
+            }
+        }
+
+        cout << v.size() << endl;
+        for (auto i : v)
+            cout << i.first << " " << i.second << endl;
+    }
 }
 
 int main()
