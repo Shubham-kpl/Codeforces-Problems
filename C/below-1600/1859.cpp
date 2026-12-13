@@ -1,152 +1,68 @@
 /**
-
-* कर्मण्येवाधिकारस्ते मा फलेषु कदाचन, मा कर्मफलहेतुर्भुर्मा ते संगोऽस्त्वकर्मणि ॥ *
-
-* The code below is:
-* Coded on : 04/03/2024
-* Coded by: Shubham Kandpal
-
-*/
+ * coded on: 12/12/2026 21:14
+ * coded by: shubham.kandpal
+ */
 
 #include <bits/stdc++.h>
 using namespace std;
 
-/* MACROS */
-#define ll long long
-#define pb push_back
-#define all(x) x.begin(), x.end()
-#define pf(val) cout << val << endl;
-#define f(i, a, b) for (ll i = a; i <= b; ++i)
-#define fr(i, a, b) for (ll i = a; i >= b; --i)
-#define vi vector<ll>
-#define vvi vector<vector<ll>>
-#define vp vector<pair<ll, ll>>
-#define sv(v) sort(v.begin(), v.end())
-#define svr(v) sort(v.rbegin(), v.rend())
-#define rv(v) reverse(v.begin(), v.end())
-#define sa(a) sort(a, a + n)
-#define ra(a) reverse(a, a + n)
-#define max3(a, b, c) max(a, max(b, c))
-#define min3(a, b, c) min(a, min(b, c));
-#define max4(a, b, c, d) max(a, max3(b, c, d))
-#define min4(a, b, c, d) min(a, min3(b, c, d))
-#define maxa(a) *max_element(a, a + n)
-#define mina(a) *min_element(a, a + n)
-#define maxv(a) *max_element(all(a))
-#define minv(a) *min_element(all(a))
+#define int long long
+#define vi vector<int>
+#define vvi vector<vector<int>>
+#define sv(vctr) sort(vctr.begin(), vctr.end())
+#define f(i, x, y) for (int i = x; i <= y; ++i)
+#define fr(i, x, y) for (int i = x; i >= y; --i)
 
-#define M 1000001
-
-/* NUMBER THEORY */
-ll gcd(ll a, ll b)
+void printArray(int *arr, int n)
 {
-    return __gcd(a, b);
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+    cout << endl;
 }
 
-ll lcm(ll a, ll b)
-{
-    return (a / gcd(a, b)) * b;
-}
-
-/* SMALLEST PRIME FACTOR */
-int spf[M];
-void sieve()
-{
-    spf[1] = 1;
-    for (int i = 2; i < M; i++)
-        spf[i] = i;
-    for (int i = 4; i < M; i += 2)
-        spf[i] = 2;
-    for (int i = 3; i * i < M; i++)
-    {
-        if (spf[i] == i)
-        {
-            for (int j = i * i; j < M; j += i)
-                if (spf[j] == j)
-                    spf[j] = i;
-        }
-    }
-}
-
-/* PRIME FACTORISATION */
-void getFactorization(int x)
-{
-    while (x != 1)
-    {
-        x = x / spf[x];
-    }
-}
-
-/* Check if number is prime */
-bool isPrime(ll n)
-{
-    if (n == 2)
-        return true;
-    if (n == 1 || n % 2 == 0)
-        return 0;
-    for (int i = 2; i <= n / 2; ++i)
-        if (n % i == 0)
-            return 0;
-    return 1;
-}
-
-/* COMINATORICS */
-ll fact(ll val)
-{
-    if (val == 0 || val == 1)
-        return 1;
-    return val * fact(val - 1);
-}
-
-ll cmb(ll n, ll r)
-{
-    return fact(n) / (fact(r) * fact(n - r));
-}
-
-ll perm(ll n, ll r)
-{
-    return cmb(n, r) * fact(r);
-}
-
-/* CONSTANTS */
-const ll mod = 1e9 + 7;
-
-/* DRIVER FUNCTION */
 void solve()
 {
-    ll n;
+    int n;
     cin >> n;
-    vi a(n + 1);
-    f(i, 1, n) a[i] = i;
 
-    ll mx = 0;
-    fr(i, n, 1)
+    vi a(n);
+    f(i, 0, n - 1) { a[i] = i + 1; }
+
+    // squared prefix sum
+    vi sqpsum(n + 1);
+    f(i, 1, n)
     {
-        ll sum = 0;
-        sum += ((i * (i + 1) * (2 * i + 1) / 6));
-        ll val = i * i;
-        for (int k = i + 1; k <= n; k++)
-        {
-            val = max(val, a[n - k + i + 1] * k);
-            sum += a[n - k + i + 1] * k;
-        }
-        mx = max(sum - val, mx);
+        sqpsum[i] = (a[i - 1] * a[i - 1]) + sqpsum[i - 1];
     }
-    cout << mx << endl;
+
+    int ans = sqpsum[n - 1] - a[n - 1] * a[n - 1];
+    fr(i, n - 1, 1)
+    {
+        // I will go like 1, 2, 3.... till i, then from i+1 onwards, I will go like n, n-1, ..... , n-i
+
+        // This is the squared prefix sum till i
+        int sum = sqpsum[i - 1];
+        int mx = 0;
+        // Now, calculating the sum of later products ((i+1)*(n-1) + (i+2)*(n-2) + .....)
+        for (int j = i, k = n; j <= n, k >= i; j++, k--)
+        {
+            sum += (j * k);
+            mx = max(j * k, mx);
+        }
+
+        sum -= mx;
+        ans = max(sum, ans);
+    }
+
+    cout << ans << endl;
 }
 
-int main()
+signed main()
 {
-    ios_base::sync_with_stdio(false);
-    cin.tie(0);
-    cout.tie(0);
-    // cout.precision(10);
-
-    ll t;
+    int t = 1;
     cin >> t;
     while (t--)
     {
         solve();
     }
-    return 0;
 }
